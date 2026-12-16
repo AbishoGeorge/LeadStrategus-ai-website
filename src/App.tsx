@@ -17,6 +17,7 @@ const Why = lazy(() => import('./pages/Why'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TrustCenter = lazy(() => import('./pages/TrustCenter'));
+const OutboundEngine = lazy(() => import('./pages/OutboundEngine'));
 const loadGtmWorkshop = () =>
   Promise.all([import('./pages/GtmWorkshop'), import('./pages/gtm-workshop/loadStyles').then((m) => m.loadGtmStyles())]).then(([page]) => page);
 const GtmWorkshop = lazy(loadGtmWorkshop);
@@ -58,6 +59,7 @@ export const routes: RouteObject[] = [
       { path: 'tos', element: <Suspense fallback={<PageLoader />}><TermsOfService /></Suspense> },
       { path: 'privacy', element: <Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense> },
       { path: 'trust', element: <Suspense fallback={<PageLoader />}><TrustCenter /></Suspense> },
+      { path: 'your-outbound-engine', element: <Suspense fallback={<PageLoader />}><OutboundEngine /></Suspense> },
       { path: 'gtm-workshop', element: <Suspense fallback={<PageLoader />}><GtmWorkshop /></Suspense> },
     ],
   },
