@@ -67,6 +67,11 @@ const STATIC_SEO: Record<string, PageSeo> = {
     description:
       '5-day in-person GTM engineering workshop in Bengaluru + 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.',
   },
+  '/your-outbound-engine': {
+    title: 'Your Outbound Engine: GTM Engineering for Small B2B Teams | LeadStrategus',
+    description:
+      'Small teams, serious outbound. We engineer your B2B GTM engine: commercial intelligence, the GTM Lens, eight connected workflows and practitioner judgement, run with AI and automation.',
+  },
   '/trust': {
     title: 'Trust Center | LeadStrategus',
     description: 'Security, privacy, and compliance practices at LeadStrategus.',
