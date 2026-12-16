@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import GtmEngine from '../components/engine/GtmEngine';
 import {
   ArrowDown,
   ArrowRight,
@@ -91,19 +92,19 @@ const fadeUp = {
 function SideList({ label, items, align }: { label: string; items: Item[]; align: 'left' | 'right' }) {
   return (
     <div>
-      <p className={`text-xs font-semibold tracking-[0.14em] uppercase text-brand-red-400 mb-4 ${align === 'right' ? 'lg:text-right' : ''}`}>
+      <p className={`text-xs font-semibold tracking-[0.14em] uppercase text-brand-red-500 mb-4 ${align === 'right' ? 'lg:text-right' : ''}`}>
         {label}
       </p>
       <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3">
         {items.map(({ icon: Icon, title }) => (
           <li
             key={title}
-            className={`relative z-10 flex items-center gap-3 rounded-xl border border-white/10 bg-[#0d1a30] px-3 py-3 ${align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''}`}
+            className={`relative z-10 flex items-center gap-3 rounded-xl border border-navy-100 bg-white px-3 py-3 shadow-sm ${align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''}`}
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sky-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-electric-50 text-electric-500">
               <Icon className="h-[18px] w-[18px]" />
             </span>
-            <span className="text-sm font-semibold leading-snug text-white">{title}</span>
+            <span className="text-sm font-semibold leading-snug text-navy-900">{title}</span>
           </li>
         ))}
       </ul>
@@ -111,56 +112,16 @@ function SideList({ label, items, align }: { label: string; items: Item[]; align
   );
 }
 
-// Where things sit on the engine image, as % of its width / height.
-const LENS_SPOTS = [
-  { x: 38.5, color: 'rgba(80,170,255,0.9)' },
-  { x: 56.4, color: 'rgba(52,230,170,0.85)' },
-  { x: 73.4, color: 'rgba(170,120,255,0.9)' },
-];
-const NODE_X = [12.9, 23.4, 33.8, 44.2, 54.7, 65, 75.7, 86.2];
-
-/** The engine from the poster, with light, lens and workflow animations on top. */
-function EngineVisual() {
+/** Light streaming from the input cards into the engine, and from the engine to the outputs. */
+function Streams({ side }: { side: 'in' | 'out' }) {
   return (
-    <div className="oe-float relative mx-auto w-full max-w-[715px]">
-      {/* data streaming in from the inputs and out to the outputs (large screens) */}
-      <div aria-hidden="true" className="oe-streams oe-streams-in absolute right-full top-[20%] hidden h-[36%] w-16 lg:block xl:w-24">
-        {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${i * 0.35}s` }} />)}
-      </div>
-      <div aria-hidden="true" className="oe-streams oe-streams-out absolute left-full top-[20%] hidden h-[36%] w-16 lg:block xl:w-24">
-        {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${0.2 + i * 0.35}s` }} />)}
-      </div>
-
-      <picture>
-        <source type="image/webp" srcSet="/outbound-engine/gtm-engine.webp" />
-        <img
-          src="/outbound-engine/gtm-engine.jpg"
-          width={715}
-          height={540}
-          alt="The LeadStrategus GTM engine: practitioner judgement over the GTM Lens with three lenses (customer situation, relative value, commercial progression), eight connected GTM workflows, and AI and automation with commercial memory at its base"
-          className="oe-engine-img block h-auto w-full"
-        />
-      </picture>
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* light travelling through the tube */}
-        <div className="absolute left-[4%] top-[25%] h-[24%] w-[86%] overflow-hidden rounded-[40%]">
-          <span className="oe-beam" />
-          <span className="oe-beam oe-beam-2" />
-        </div>
-        {/* the three lenses glow in turn */}
-        {LENS_SPOTS.map((l, i) => (
-          <span
-            key={l.x}
-            className="oe-lens"
-            style={{ left: `${l.x}%`, background: `radial-gradient(closest-side, ${l.color}, transparent)`, animationDelay: `${i * 1.2}s` }}
-          />
-        ))}
-        {/* the eight workflows light up one after another */}
-        {NODE_X.map((x, i) => (
-          <span key={x} className="oe-node" style={{ left: `${x}%`, animationDelay: `${i * 0.45}s` }} />
-        ))}
-      </div>
+    <div
+      aria-hidden="true"
+      className={`oe-streams oe-streams-${side} absolute top-[18%] hidden h-[30%] w-10 lg:block xl:w-16 ${side === 'in' ? 'right-full' : 'left-full'}`}
+    >
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${(side === 'out' ? 0.2 : 0) + i * 0.35}s` }} />
+      ))}
     </div>
   );
 }
@@ -169,18 +130,18 @@ export default function OutboundEngine() {
   return (
     <>
       {/* Hero: headline over the engine, as on the poster */}
-      <section id="engine" className="relative scroll-mt-28 overflow-hidden bg-navy-950 text-white">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_10%,rgba(27,95,170,0.45),transparent_50%),radial-gradient(ellipse_at_95%_70%,rgba(200,41,42,0.35),transparent_45%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-24 h-72 bg-[radial-gradient(ellipse_at_center,rgba(56,149,255,0.18),transparent_65%)]" />
-        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+      <section id="engine" className="relative scroll-mt-28 overflow-hidden bg-white text-navy-900">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(27,95,170,0.10),transparent_45%),radial-gradient(ellipse_at_95%_60%,rgba(200,41,42,0.08),transparent_40%),linear-gradient(to_bottom,#ffffff,#f3f7fd)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(11,42,107,0.10)_1px,transparent_0)] [background-size:26px_26px] [mask-image:linear-gradient(to_bottom,#000_40%,transparent)]" />
+        <div className="relative mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-brand-red-400 uppercase">B2B / GTM Engineering</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-brand-red-500 uppercase">B2B / GTM Engineering</p>
+            <h1 className="mt-3 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
               Small teams.
               <br />
-              <span className="bg-gradient-to-r from-brand-red-400 to-brand-red-500 bg-clip-text text-transparent">Serious outbound.</span>
+              <span className="text-brand-red-500">Serious outbound.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl">
               Get the outbound capability of the smartest tech-enabled companies, without building a large GTM team.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -192,20 +153,22 @@ export default function OutboundEngine() {
               </Link>
               <a
                 href="#workflows"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy-100 bg-white px-6 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-50"
               >
                 See how it works <ArrowDown className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          <div className="mt-14 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-6">
+          <div className="mt-10 grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2.6fr)_minmax(0,0.85fr)] lg:gap-6">
             <SideList label="Engine inputs" items={INPUTS} align="left" />
-            <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-sky-400 lg:hidden" />
+            <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-electric-500 lg:hidden" />
             <div className="relative">
-              <EngineVisual />
+              <Streams side="in" />
+              <GtmEngine />
+              <Streams side="out" />
             </div>
-            <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-sky-400 lg:hidden" />
+            <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-electric-500 lg:hidden" />
             <SideList label="Commercial outputs" items={OUTPUTS} align="right" />
           </div>
         </div>
