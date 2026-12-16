@@ -6,8 +6,6 @@ import {
   Brain,
   CheckCircle2,
   Compass,
-  Cpu,
-  Database,
   FileText,
   Globe,
   Layers,
@@ -44,12 +42,6 @@ const OUTPUTS: Item[] = [
   { icon: TrendingUp, title: 'Validated Learning', text: 'Every outcome is recorded, so targeting, research and messaging improve with each cycle.' },
 ];
 
-const LENSES = [
-  { name: 'Customer Situation', q: 'Why this customer? Why now?', ring: 'from-sky-300 to-electric-500', glow: 'shadow-[0_0_28px_rgba(56,149,255,0.55)]' },
-  { name: 'Relative Value', q: 'Why us over the alternatives?', ring: 'from-emerald-200 to-emerald-500', glow: 'shadow-[0_0_28px_rgba(16,185,129,0.5)]' },
-  { name: 'Commercial Progression', q: 'Who, how and what next?', ring: 'from-violet-200 to-violet-500', glow: 'shadow-[0_0_28px_rgba(139,92,246,0.5)]' },
-];
-
 type Flow = { n: string; name: string; icon: LucideIcon; q: string; asset: string; text: string };
 
 const STAGES: { stage: string; flows: Flow[] }[] = [
@@ -83,8 +75,6 @@ const STAGES: { stage: string; flows: Flow[] }[] = [
   },
 ];
 
-const FLOWS = STAGES.flatMap((s) => s.flows);
-
 const PILLARS: Item[] = [
   { icon: Brain, title: 'Commercial intelligence', text: 'Every account decision is grounded in sourced evidence, with fact kept apart from inference.' },
   { icon: UserCheck, title: 'Practitioner judgement', text: 'AI proposes; experienced practitioners challenge, enrich and explicitly approve before anything reaches a buyer.' },
@@ -108,7 +98,7 @@ function SideList({ label, items, align }: { label: string; items: Item[]; align
         {items.map(({ icon: Icon, title }) => (
           <li
             key={title}
-            className={`flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 ${align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''}`}
+            className={`relative z-10 flex items-center gap-3 rounded-xl border border-white/10 bg-[#0d1a30] px-3 py-3 ${align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''}`}
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sky-300">
               <Icon className="h-[18px] w-[18px]" />
@@ -121,54 +111,55 @@ function SideList({ label, items, align }: { label: string; items: Item[]; align
   );
 }
 
-function EngineCore() {
+// Where things sit on the engine image, as % of its width / height.
+const LENS_SPOTS = [
+  { x: 38.5, color: 'rgba(80,170,255,0.9)' },
+  { x: 56.4, color: 'rgba(52,230,170,0.85)' },
+  { x: 73.4, color: 'rgba(170,120,255,0.9)' },
+];
+const NODE_X = [12.9, 23.4, 33.8, 44.2, 54.7, 65, 75.7, 86.2];
+
+/** The engine from the poster, with light, lens and workflow animations on top. */
+function EngineVisual() {
   return (
-    <div className="relative rounded-3xl bg-gradient-to-b from-slate-100 to-slate-300 p-[3px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
-      <div className="overflow-hidden rounded-[22px] bg-gradient-to-b from-white to-slate-100">
-        <div className="flex items-center justify-center gap-2 bg-gradient-to-r from-brand-red-700 via-brand-red-500 to-brand-red-700 px-4 py-2.5 text-white">
-          <UserCheck className="h-4 w-4" />
-          <span className="text-sm font-semibold">Practitioner Judgement</span>
-        </div>
+    <div className="oe-float relative mx-auto w-full max-w-[715px]">
+      {/* data streaming in from the inputs and out to the outputs (large screens) */}
+      <div aria-hidden="true" className="oe-streams oe-streams-in absolute right-full top-[20%] hidden h-[36%] w-16 lg:block xl:w-24">
+        {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${i * 0.35}s` }} />)}
+      </div>
+      <div aria-hidden="true" className="oe-streams oe-streams-out absolute left-full top-[20%] hidden h-[36%] w-16 lg:block xl:w-24">
+        {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${0.2 + i * 0.35}s` }} />)}
+      </div>
 
-        <div className="px-4 pt-5 pb-4 sm:px-6">
-          <p className="text-center text-xl font-bold text-navy-900">The GTM Lens&trade;</p>
-          <p className="mt-1 text-center text-[10px] font-semibold tracking-[0.2em] text-gray-500 uppercase">Commercial decision methodology</p>
-          <div className="relative mt-5 grid grid-cols-3 gap-2">
-            <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-[34px] h-[3px] rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 to-violet-500 opacity-70" />
-            {LENSES.map((l) => (
-              <div key={l.name} className="relative flex flex-col items-center text-center">
-                <span className={`h-[68px] w-[42px] rounded-[50%] bg-gradient-to-b ${l.ring} ${l.glow} ring-2 ring-white/80`} aria-hidden="true" />
-                <span className="mt-3 text-[13px] font-semibold leading-tight text-navy-900">{l.name}</span>
-                <span className="mt-1 text-[11px] italic leading-snug text-gray-500">{l.q}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      <picture>
+        <source type="image/webp" srcSet="/outbound-engine/gtm-engine.webp" />
+        <img
+          src="/outbound-engine/gtm-engine.jpg"
+          width={715}
+          height={540}
+          alt="The LeadStrategus GTM engine: practitioner judgement over the GTM Lens with three lenses (customer situation, relative value, commercial progression), eight connected GTM workflows, and AI and automation with commercial memory at its base"
+          className="oe-engine-img block h-auto w-full"
+        />
+      </picture>
 
-        <div className="mx-3 mb-3 rounded-2xl bg-navy-900 px-3 pt-3 pb-3 sm:mx-4">
-          <p className="text-center text-sm font-semibold text-white">Eight Connected GTM Workflows</p>
-          <ol className="mt-3 grid grid-cols-4 gap-x-1 gap-y-3 sm:grid-cols-8">
-            {FLOWS.map(({ n, name, icon: Icon }) => (
-              <li key={n} className="flex flex-col items-center text-center">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-sky-400/70 bg-white text-navy-900">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <span className="mt-1 text-[10px] font-bold text-sky-300">{n}</span>
-                <span className="text-[10px] leading-tight text-gray-200">{name}</span>
-              </li>
-            ))}
-          </ol>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {/* light travelling through the tube */}
+        <div className="absolute left-[4%] top-[25%] h-[24%] w-[86%] overflow-hidden rounded-[40%]">
+          <span className="oe-beam" />
+          <span className="oe-beam oe-beam-2" />
         </div>
-
-        <div className="grid grid-cols-1 gap-px bg-navy-700 text-white sm:grid-cols-2">
-          <div className="flex flex-col items-center justify-center bg-gradient-to-r from-electric-700 to-electric-500 px-3 py-2.5">
-            <span className="flex items-center gap-2 text-sm font-semibold"><Cpu className="h-4 w-4" />AI &amp; Automation</span>
-            <span className="whitespace-nowrap text-[9px] tracking-[0.1em] text-sky-100 uppercase">Execution · Orchestration · Integration</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 bg-gradient-to-r from-electric-500 to-electric-700 px-3 py-2.5 text-sm font-semibold">
-            <Database className="h-4 w-4" />Commercial Memory
-          </div>
-        </div>
+        {/* the three lenses glow in turn */}
+        {LENS_SPOTS.map((l, i) => (
+          <span
+            key={l.x}
+            className="oe-lens"
+            style={{ left: `${l.x}%`, background: `radial-gradient(closest-side, ${l.color}, transparent)`, animationDelay: `${i * 1.2}s` }}
+          />
+        ))}
+        {/* the eight workflows light up one after another */}
+        {NODE_X.map((x, i) => (
+          <span key={x} className="oe-node" style={{ left: `${x}%`, animationDelay: `${i * 0.45}s` }} />
+        ))}
       </div>
     </div>
   );
@@ -212,9 +203,7 @@ export default function OutboundEngine() {
             <SideList label="Engine inputs" items={INPUTS} align="left" />
             <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-sky-400 lg:hidden" />
             <div className="relative">
-              <div aria-hidden="true" className="absolute -left-6 right-[calc(100%-1.5rem)] top-1/2 hidden h-0.5 bg-gradient-to-r from-transparent to-sky-400 lg:block" />
-              <div aria-hidden="true" className="absolute -right-6 left-[calc(100%-1.5rem)] top-1/2 hidden h-0.5 bg-gradient-to-r from-sky-400 to-transparent lg:block" />
-              <EngineCore />
+              <EngineVisual />
             </div>
             <ArrowDown aria-hidden="true" className="mx-auto h-6 w-6 text-sky-400 lg:hidden" />
             <SideList label="Commercial outputs" items={OUTPUTS} align="right" />
