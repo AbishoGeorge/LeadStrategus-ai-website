@@ -34,13 +34,19 @@ body {
 @keyframes ge-lens { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } 60% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); } }
 .ge-node { transform: translate(-50%, -50%) scale(0.8); opacity: 0; box-shadow: 0 0 0 2px rgba(47, 134, 255, 0.95), 0 0 16px 5px rgba(59, 155, 255, 0.55); animation: ge-node 6.4s ease-in-out infinite; will-change: opacity, transform; }
 @keyframes ge-node { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } 5% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 16% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 30% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } }
-.ge { animation: ge-float 8s ease-in-out infinite; }
-@keyframes ge-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.ge-stage { --ge-rx: 0deg; --ge-ry: 0deg; --ge-mx: 50%; --ge-my: 40%; --ge-sx: 0px; perspective: 1400px; }
+.ge-tilt { transform: rotateX(var(--ge-rx)) rotateY(var(--ge-ry)); transform-style: preserve-3d; will-change: transform; }
+.ge-tilt > img:first-child { filter: drop-shadow(0 18px 22px rgba(11, 26, 50, 0.16)); }
+.ge-sheen { background: radial-gradient(circle at var(--ge-mx) var(--ge-my), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 38%); mix-blend-mode: soft-light; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.ge-reflection { transform: scaleY(-1); transform-origin: center; opacity: 0.11; filter: blur(3px); -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 18%); mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 18%); }
+.ge-shadow { background: radial-gradient(closest-side, rgba(11, 26, 50, 0.28), transparent); filter: blur(10px); transform: translateX(var(--ge-sx)); }
+.ge-halo { background: radial-gradient(closest-side at 35% 50%, rgba(56, 149, 255, 0.22), transparent 70%), radial-gradient(closest-side at 70% 45%, rgba(225, 50, 50, 0.12), transparent 70%); filter: blur(24px); animation: ge-halo 7s ease-in-out infinite; }
+@keyframes ge-halo { 0%, 100% { opacity: 0.7; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
 .oe-streams span { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(27, 95, 170, 0.25), transparent); overflow: hidden; }
 .oe-streams span::after { content: ""; position: absolute; top: 0; bottom: 0; width: 45%; left: -45%; border-radius: 2px; background: linear-gradient(90deg, transparent, #3b9bff, #1B5FAA); animation: oe-stream 1.8s linear infinite; animation-delay: inherit; }
 .oe-streams-out span::after { background: linear-gradient(90deg, transparent, #f87171, #C8292A); }
 @keyframes oe-stream { from { transform: translateX(0); } to { transform: translateX(330%); } }
 @media (prefers-reduced-motion: reduce) {
-  .ge, .ge-lens, .ge-node, .oe-streams span::after { animation: none !important; }
+  .ge-halo, .ge-lens, .ge-node, .oe-streams span::after { animation: none !important; }
   .ge-lens, .ge-node { display: none; }
 }
