@@ -18,8 +18,8 @@ export default function GtmEngine() {
       <picture>
         <img
           src="/outbound-engine/gtm-engine-poster.webp"
-          width={1108}
-          height={814}
+          width={2000}
+          height={1469}
           alt="The LeadStrategus GTM engine: practitioner judgement over the GTM Lens with three lenses (customer situation, relative value, commercial progression), eight connected GTM workflows, and AI and automation at its base"
           className="block h-auto w-full drop-shadow-[0_24px_30px_rgba(11,26,50,0.14)]"
         />
