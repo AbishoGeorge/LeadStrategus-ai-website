@@ -1,6 +1,6 @@
 // The GTM engine from the "Small teams. Serious outbound." poster: the poster's own artwork
-// (cut out with a transparent background, so it sits on the light page), with soft light effects laid
-// exactly over its tube, lenses and workflow icons. Positions are % of the image.
+// (cut out with a transparent background, so it sits on the light page), with two quiet effects laid
+// exactly over it: the lenses glow in turn and the workflow icons light up in order. Positions are % of the image.
 // Only opacity and transforms animate, so the motion stays smooth; it stops for visitors
 // who ask for reduced motion (see the ge- rules in index.css).
 
@@ -26,14 +26,6 @@ export default function GtmEngine() {
       </picture>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* light flowing through the tube, left to right */}
-        <div className="absolute left-[5%] top-[26%] h-[22%] w-[86%] overflow-hidden rounded-[45%]">
-          <span className="ge-flow" />
-          <span className="ge-flow" style={{ animationDelay: '-1.2s' }} />
-          <span className="ge-flow ge-flow-thin" style={{ animationDelay: '-2.1s' }} />
-        </div>
-        {/* the mouth breathes as intelligence comes in */}
-        <span className="ge-mouth absolute left-[3%] top-[18%] h-[40%] w-[13%] rounded-[50%]" />
         {/* the three lenses glow in turn */}
         {LENSES.map((l, i) => (
           <span
