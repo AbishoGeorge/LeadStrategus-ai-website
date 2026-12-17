@@ -2,7 +2,7 @@
 // life with its own parts: light pulses travel along the real beam lines (lifted from the
 // artwork), each real lens brightens and glows in turn (from the supplied lens layer),
 // and the workflow icons light up in order, all on one shared cycle (see timeline.ts). The engine itself stays still, on a glossy
-// floor with a faint reflection and a soft halo behind it. All motion stops for visitors
+// lit podium in a soft studio setting (backdrop, light-grid floor, halo). All motion stops for visitors
 // who ask for reduced motion (see the ge- rules in index.css).
 
 import { delayFor, ENGINE_CYCLE, TIMES } from './timeline';
@@ -21,12 +21,18 @@ const cycle = { animationDuration: `${ENGINE_CYCLE}s` };
 export default function GtmEngine() {
   return (
     <div className="ge-stage relative mx-auto w-full max-w-[760px] select-none pb-[18%]">
-      {/* halo behind the engine */}
+      {/* the setting: a soft studio backdrop, a light-grid floor in perspective, and a halo */}
+      <div aria-hidden="true" className="ge-backdrop pointer-events-none absolute -inset-x-[22%] -top-[12%] bottom-0" />
+      <div aria-hidden="true" className="ge-floor pointer-events-none absolute -inset-x-[40%] top-[60%] h-[70%]" />
       <div aria-hidden="true" className="ge-halo pointer-events-none absolute left-[8%] right-[8%] top-[8%] h-[70%] rounded-[50%]" />
-      {/* shadow on the floor */}
-      <div aria-hidden="true" className="ge-shadow pointer-events-none absolute left-[10%] right-[10%] top-[70%] h-[12%] rounded-[50%]" />
 
       <div className="relative">
+        {/* a lit podium under the base, with a rim light that glows as the workflows run */}
+        <div aria-hidden="true" className="ge-podium pointer-events-none absolute -left-[1%] -right-[1%] top-[88%] h-[22%] rounded-[50%] sm:-left-[7%] sm:-right-[7%]">
+          <span className="ge-podium-rim absolute inset-0 rounded-[50%]" style={{ ...cycle, animationDelay: delayFor(TIMES.workflows[0], 0.1) }} />
+        </div>
+        {/* shadow on the podium */}
+        <div aria-hidden="true" className="ge-shadow pointer-events-none absolute left-[4%] right-[4%] top-[93%] h-[9%] rounded-[50%]" />
         <img
           src={IMG}
           width={2000}

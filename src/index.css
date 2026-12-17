@@ -44,7 +44,12 @@ body {
 @keyframes ge-flare { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } 6% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); } 20% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } }
 .ge-stage > div > img:first-child { filter: drop-shadow(0 18px 22px rgba(11, 26, 50, 0.16)); }
 .ge-reflection { transform: scaleY(-1); transform-origin: center; opacity: 0.11; filter: blur(3px); -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 18%); mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 18%); }
-.ge-shadow { background: radial-gradient(closest-side, rgba(11, 26, 50, 0.28), transparent); filter: blur(10px); }
+.ge-backdrop { background: radial-gradient(ellipse 50% 55% at 50% 40%, rgba(186, 210, 246, 0.95), rgba(214, 228, 250, 0.7) 40%, rgba(236, 242, 251, 0.35) 62%, rgba(255, 255, 255, 0) 78%); }
+.ge-floor { background-image: linear-gradient(rgba(27, 95, 170, 0.26) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 95, 170, 0.26) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; transform: perspective(520px) rotateX(64deg); transform-origin: 50% 0; -webkit-mask-image: radial-gradient(ellipse 48% 80% at 50% 0%, #000 35%, transparent 78%); mask-image: radial-gradient(ellipse 48% 80% at 50% 0%, #000 35%, transparent 78%); }
+.ge-podium { background: radial-gradient(ellipse 50% 50% at 50% 42%, #ffffff 0%, #eef3fa 40%, #d5e0ef 70%, #bccbe0 100%); box-shadow: inset 0 -6px 14px rgba(11, 42, 107, 0.18), inset 0 4px 8px rgba(255, 255, 255, 0.9), 0 18px 30px -12px rgba(11, 26, 50, 0.3); }
+.ge-podium-rim { box-shadow: 0 0 0 2px rgba(59, 155, 255, 0.0), 0 0 24px 4px rgba(59, 155, 255, 0.0); opacity: 0; animation: ge-rim 4s ease-in-out infinite; }
+@keyframes ge-rim { 0%, 100% { opacity: 0; box-shadow: 0 0 0 2px rgba(59, 155, 255, 0.55), 0 0 26px 6px rgba(59, 155, 255, 0.35); } 10% { opacity: 1; box-shadow: 0 0 0 2px rgba(59, 155, 255, 0.55), 0 0 26px 6px rgba(59, 155, 255, 0.35); } 40% { opacity: 0; } }
+.ge-shadow { background: radial-gradient(closest-side, rgba(11, 26, 50, 0.32), transparent); filter: blur(8px); }
 .ge-halo { background: radial-gradient(closest-side at 35% 50%, rgba(56, 149, 255, 0.22), transparent 70%), radial-gradient(closest-side at 70% 45%, rgba(225, 50, 50, 0.12), transparent 70%); filter: blur(24px); animation: ge-halo 7s ease-in-out infinite; }
 @keyframes ge-halo { 0%, 100% { opacity: 0.7; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
 .oe-streams span { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(27, 95, 170, 0.25), transparent); overflow: hidden; }
@@ -52,6 +57,6 @@ body {
 .oe-streams-out span::after { background: linear-gradient(90deg, transparent, #f87171, #C8292A); }
 @keyframes oe-stream { 0% { transform: translateX(0); opacity: 0; } 3% { opacity: 1; } 15% { opacity: 1; } 18%, 100% { transform: translateX(330%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .ge-halo, .ge-lens-img, .ge-beams-bloom, .ge-beams-pulse, .ge-flare, .ge-node, .oe-streams span::after { animation: none !important; }
+  .ge-halo, .ge-lens-img, .ge-beams-bloom, .ge-beams-pulse, .ge-flare, .ge-node, .ge-podium-rim, .oe-streams span::after { animation: none !important; }
   .ge-beams-pulse, .ge-flare, .ge-node { display: none; }
 }

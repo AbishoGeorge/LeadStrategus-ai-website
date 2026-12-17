@@ -2,7 +2,7 @@
 // inputs stream in, the light pulse runs along the beams, each lens glows as the pulse
 // reaches it, the beam flares at the exit, the eight workflows light up in order, and the
 // outputs stream out. Times are fractions of the cycle (0 to 1).
-export const ENGINE_CYCLE = 6; // seconds
+export const ENGINE_CYCLE = 4; // seconds
 
 // The pulse is a CSS mask sliding linearly across the beam image; its centre sits at
 // x = -0.326 + 1.6 * f (as a fraction of the image width) at cycle time f.
