@@ -1,9 +1,11 @@
 // The GTM engine artwork (4K re-render, cut out to a transparent background), brought to
 // life with its own parts: light pulses travel along the real beam lines (lifted from the
 // artwork), each real lens brightens and glows in turn (from the supplied lens layer),
-// and the workflow icons light up in order. The engine itself stays still, on a glossy
+// and the workflow icons light up in order, all on one shared cycle (see timeline.ts). The engine itself stays still, on a glossy
 // floor with a faint reflection and a soft halo behind it. All motion stops for visitors
 // who ask for reduced motion (see the ge- rules in index.css).
+
+import { delayFor, ENGINE_CYCLE, TIMES } from './timeline';
 
 const DIR = '/outbound-engine';
 const IMG = `${DIR}/engine-base.webp`;
@@ -14,7 +16,7 @@ const LENSES = [
   { box: [68.7, 22.656, 8.05, 28.132], color: '154,107,255' },
 ];
 const NODES = [16.1, 25.85, 35.8, 45.65, 55.5, 65.3, 75.1, 84.85];
-const CYCLE = 6.4; // seconds for the light to run 01 → 08
+const cycle = { animationDuration: `${ENGINE_CYCLE}s` };
 
 export default function GtmEngine() {
   return (
@@ -35,8 +37,10 @@ export default function GtmEngine() {
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {/* the beam lines: a soft bloom, and a pulse of light travelling along them */}
-          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-bloom absolute inset-0 h-full w-full" />
-          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-pulse absolute inset-0 h-full w-full" />
+          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-bloom absolute inset-0 h-full w-full" style={{ ...cycle, animationDelay: delayFor(TIMES.lenses[1], 0.5) }} />
+          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-pulse absolute inset-0 h-full w-full" style={cycle} />
+          {/* a soft flare where the light leaves the tube */}
+          <span className="ge-flare absolute left-[88.5%] top-[37%] h-[16%] w-[9%] rounded-[50%]" style={{ ...cycle, animationDelay: delayFor(TIMES.exit, 0.06) }} />
           {/* the three real lenses brighten and glow in turn */}
           {LENSES.map(({ box: [left, top, w, h], color }, i) => (
             <img
@@ -44,7 +48,7 @@ export default function GtmEngine() {
               src={`${DIR}/engine-lens-${i}.webp`}
               alt=""
               className="ge-lens-img absolute"
-              style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, height: `${h}%`, ['--glow' as string]: `rgba(${color},0.85)`, animationDelay: `${i * 1.5}s` }}
+              style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, height: `${h}%`, ['--glow' as string]: `rgba(${color},0.85)`, ...cycle, animationDelay: delayFor(TIMES.lenses[i], 0.08) }}
             />
           ))}
           {/* the eight workflows light up one after another */}
@@ -52,7 +56,7 @@ export default function GtmEngine() {
             <span
               key={x}
               className="ge-node absolute top-[73.9%] aspect-square w-[5.4%] rounded-full"
-              style={{ left: `${x}%`, animationDuration: `${CYCLE}s`, animationDelay: `${(i / 8) * CYCLE}s` }}
+              style={{ left: `${x}%`, ...cycle, animationDelay: delayFor(TIMES.workflows[i], 0.05) }}
             />
           ))}
         </div>
