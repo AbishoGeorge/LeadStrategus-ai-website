@@ -1,20 +1,23 @@
 import { useEffect, useRef } from 'react';
 
-// The GTM engine from the "Small teams. Serious outbound." poster, kept exactly as drawn,
-// and given depth around it: it tilts in 3D toward the cursor (and sways slowly on its own
-// on touch screens or when the cursor is away), a light sheen moves across the chrome and
-// glass as it turns, it sits on a glossy floor with a reflection and a shadow that follows
-// the tilt, and a soft halo glows behind it. The lenses glow in turn and the workflow icons
-// light up in order. Only transforms and opacity animate. All motion stops for visitors who
-// ask for reduced motion (see the ge- rules in index.css).
+// The GTM engine artwork (4K re-render, cut out to a transparent background), brought to
+// life with its own parts: light pulses travel along the real beam lines (lifted from the
+// artwork), each real lens brightens and glows in turn (from the supplied lens layer), a
+// reflection moves across the glass capsule only (masked by the glass layer), and the
+// workflow icons light up in order. The engine tilts in 3D toward the cursor (and sways on
+// its own when idle or on touch screens), sits on a glossy floor with a reflection and a
+// shadow that follows the tilt, and has a soft halo behind it. All motion stops for
+// visitors who ask for reduced motion (see the ge- rules in index.css).
 
-const IMG = '/outbound-engine/gtm-engine-poster.webp';
+const DIR = '/outbound-engine';
+const IMG = `${DIR}/engine-base.webp`;
+// lens boxes as % of the image (left, top, width, height) and glow colour
 const LENSES = [
-  { x: 39.7, color: '59,155,255' },
-  { x: 57.6, color: '31,216,160' },
-  { x: 75.1, color: '154,107,255' },
+  { box: [35.5, 21.68, 8.2, 29.257], color: '59,155,255' },
+  { box: [52.15, 22.206, 8.0, 28.657], color: '31,216,160' },
+  { box: [68.7, 22.656, 8.05, 28.132], color: '154,107,255' },
 ];
-const NODES = [14.3, 24.7, 35.0, 45.8, 55.8, 66.2, 77.8, 88.4];
+const NODES = [16.1, 25.85, 35.8, 45.65, 55.5, 65.3, 75.1, 84.85];
 const CYCLE = 6.4; // seconds for the light to run 01 → 08
 const MAX_TILT = 12; // degrees
 
@@ -82,38 +85,45 @@ export default function GtmEngine() {
         <img
           src={IMG}
           width={2000}
-          height={1469}
+          height={1333}
           alt="The LeadStrategus GTM engine: practitioner judgement over the GTM Lens with three lenses (customer situation, relative value, commercial progression), eight connected GTM workflows, and AI and automation at its base"
           className="relative block h-auto w-full"
         />
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {/* a light sheen that moves across the chrome and glass, on the engine only */}
-          <div className="ge-sheen absolute inset-0" style={{ WebkitMaskImage: `url(${IMG})`, maskImage: `url(${IMG})` }} />
-          {/* the three lenses glow in turn */}
-          {LENSES.map((l, i) => (
-            <span
-              key={l.x}
-              className="ge-lens absolute top-[36.5%] h-[34%] w-[13%] rounded-[50%]"
-              style={{
-                left: `${l.x}%`,
-                background: `radial-gradient(closest-side, rgba(${l.color},0.55), rgba(${l.color},0.18) 55%, transparent)`,
-                animationDelay: `${i * 1.5}s`,
-              }}
+          {/* the beam lines: a soft bloom, and a pulse of light travelling along them */}
+          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-bloom absolute inset-0 h-full w-full" />
+          <img src={`${DIR}/engine-beams.webp`} alt="" className="ge-beams-pulse absolute inset-0 h-full w-full" />
+          {/* a reflection that moves across the glass capsule only */}
+          <div
+            className="ge-sheen absolute inset-0"
+            style={{
+              WebkitMaskImage: `url(${DIR}/engine-glass-mask.webp), linear-gradient(#000 0 38%, transparent 48%)`,
+              maskImage: `url(${DIR}/engine-glass-mask.webp), linear-gradient(#000 0 38%, transparent 48%)`,
+            }}
+          />
+          {/* the three real lenses brighten and glow in turn */}
+          {LENSES.map(({ box: [left, top, w, h], color }, i) => (
+            <img
+              key={left}
+              src={`${DIR}/engine-lens-${i}.webp`}
+              alt=""
+              className="ge-lens-img absolute"
+              style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, height: `${h}%`, ['--glow' as string]: `rgba(${color},0.85)`, animationDelay: `${i * 1.5}s` }}
             />
           ))}
           {/* the eight workflows light up one after another */}
           {NODES.map((x, i) => (
             <span
               key={x}
-              className="ge-node absolute top-[73.2%] aspect-square w-[5.6%] rounded-full"
+              className="ge-node absolute top-[73.9%] aspect-square w-[5.4%] rounded-full"
               style={{ left: `${x}%`, animationDuration: `${CYCLE}s`, animationDelay: `${(i / 8) * CYCLE}s` }}
             />
           ))}
         </div>
 
         {/* glossy floor: a faded mirror image under the engine */}
-        <img src={IMG} alt="" aria-hidden="true" width={2000} height={1469} className="ge-reflection pointer-events-none absolute left-0 top-full block h-auto w-full" />
+        <img src={IMG} alt="" aria-hidden="true" width={2000} height={1333} className="ge-reflection pointer-events-none absolute left-0 top-full block h-auto w-full" />
       </div>
     </div>
   );
