@@ -15,7 +15,7 @@ const LENSES = [
   { box: [52.15, 22.206, 8.0, 28.657], color: '31,216,160' },
   { box: [68.7, 22.656, 8.05, 28.132], color: '154,107,255' },
 ];
-const NODES = [16.1, 25.85, 35.8, 45.65, 55.5, 65.3, 75.1, 84.85];
+const NODES = [16.1, 25.85, 35.8, 45.65, 55.5, 65.3, 75.1, 84.75];
 const cycle = { animationDuration: `${ENGINE_CYCLE}s` };
 
 export default function GtmEngine() {
@@ -61,7 +61,7 @@ export default function GtmEngine() {
           {NODES.map((x, i) => (
             <span
               key={x}
-              className="ge-node absolute top-[73.9%] aspect-square w-[5.4%] rounded-full"
+              className="ge-node absolute top-[73.82%] aspect-square w-[4.85%] rounded-full"
               style={{ left: `${x}%`, ...cycle, animationDelay: delayFor(TIMES.workflows[i], 0.05) }}
             />
           ))}
