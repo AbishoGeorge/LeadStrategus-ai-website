@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import GtmEngine from '../components/engine/GtmEngine';
+import { delayFor, ENGINE_CYCLE, TIMES } from '../components/engine/timeline';
 import {
   ArrowDown,
   ArrowRight,
@@ -120,7 +121,14 @@ function Streams({ side }: { side: 'in' | 'out' }) {
       className={`oe-streams oe-streams-${side} absolute top-[18%] hidden h-[30%] w-10 lg:block xl:w-16 ${side === 'in' ? 'right-full' : 'left-full'}`}
     >
       {[0, 1, 2, 3, 4].map((i) => (
-        <span key={i} style={{ top: `${10 + i * 20}%`, animationDelay: `${(side === 'out' ? 0.2 : 0) + i * 0.35}s` }} />
+        <span
+          key={i}
+          style={{
+            top: `${10 + i * 20}%`,
+            ['--stream-duration' as string]: `${ENGINE_CYCLE}s`,
+            animationDelay: delayFor((side === 'in' ? TIMES.inputs : TIMES.outputs) + i * 0.012),
+          }}
+        />
       ))}
     </div>
   );
