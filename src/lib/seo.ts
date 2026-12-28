@@ -1,6 +1,13 @@
 import { allAgents } from '../data/agents';
 import { blogPosts } from '../data/blog';
 import { useCases } from '../data/useCases';
+import workshopSeo from '../pages/gtm-workshop/seo.json';
+import {
+  OUTBOUND_ENGINE_DESCRIPTION,
+  OUTBOUND_ENGINE_IMAGE,
+  OUTBOUND_ENGINE_JSON_LD,
+  OUTBOUND_ENGINE_TITLE,
+} from './outboundEngineSeo';
 
 export const SITE_URL = 'https://leadstrategus.ai';
 export const DEFAULT_IMAGE = `${SITE_URL}/WhatsApp_Image_2026-04-15_at_2.26.01_PM.jpeg`;
@@ -8,6 +15,11 @@ export const DEFAULT_IMAGE = `${SITE_URL}/WhatsApp_Image_2026-04-15_at_2.26.01_P
 export interface PageSeo {
   title: string;
   description: string;
+  /** Share image (1200 x 630). Defaults to DEFAULT_IMAGE. */
+  image?: string;
+  imageAlt?: string;
+  /** schema.org structured data for this page. */
+  jsonLd?: object;
 }
 
 const DEFAULT_SEO: PageSeo = {
@@ -62,15 +74,15 @@ const STATIC_SEO: Record<string, PageSeo> = {
     title: 'Privacy Policy | LeadStrategus',
     description: 'How LeadStrategus collects, uses, and protects personal data.',
   },
-  '/gtm-workshop': {
-    title: 'GTM Engineering Workshop, Bengaluru | LeadStrategus',
-    description:
-      '5-day in-person GTM engineering workshop in Bengaluru + 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.',
-  },
+  // Title, description, share image and structured data come from gtm-workshop/content.js
+  // (written by scripts/build-gtm-workshop.mjs).
+  '/gtm-workshop': workshopSeo,
   '/your-outbound-engine': {
-    title: 'Your Outbound Engine: GTM Engineering for Small B2B Teams | LeadStrategus',
-    description:
-      'Small teams, serious outbound. We engineer your B2B GTM engine: commercial intelligence, the GTM Lens, eight connected workflows and practitioner judgement, run with AI and automation.',
+    title: OUTBOUND_ENGINE_TITLE,
+    description: OUTBOUND_ENGINE_DESCRIPTION,
+    image: OUTBOUND_ENGINE_IMAGE,
+    imageAlt: 'The LeadStrategus outbound engine: practitioner judgement, the GTM Lens, eight connected GTM workflows, and AI and automation',
+    jsonLd: OUTBOUND_ENGINE_JSON_LD,
   },
   '/trust': {
     title: 'Trust Center | LeadStrategus',

@@ -49,9 +49,9 @@ export default {
   site: {
     url: "https://leadstrategus.ai/gtm-workshop", // Served as a page of leadstrategus.ai (used for canonical, OG and JSON-LD)
     name: "GTM Engineering Workshop",
-    title: "GTM Engineering Workshop, Bengaluru | LeadStrategus",
+    title: "GTM Engineering Course & Workshop in Bengaluru | LeadStrategus",
     description:
-      "5-day in-person GTM engineering workshop in Bengaluru + 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.",
+      "5-day in-person GTM engineering course in Bengaluru, then 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.",
     ogImage: "/img/og-image.png",
   },
 

@@ -92,6 +92,123 @@ function stonesCss(st) {
 const initials = (name) => name.replace(/[^\p{L}\s]/gu, "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 const digits = (s) => String(s || "").replace(/[^\d]/g, "");
 
+const SITE = "https://leadstrategus.ai";
+
+// Structured data (schema.org) for search engines and AI answer engines. Used in the standalone
+// page's <head>, and copied into the leadstrategus.ai route by scripts/build-gtm-workshop.mjs.
+// Describe only what the page itself says: prices, FAQs and trainers all come from content.js.
+export function buildJsonLd(c) {
+  const S = c.settings;
+  const fill = (s) => String(s).replaceAll("{priceFull}", S.priceFull).replaceAll("{priceDay}", S.priceDay);
+  const pageUrl = c.site.url.replace(/\/$/, "");
+  const ogImg = pageUrl + c.site.ogImage;
+  const orgId = SITE + "/#org";
+  const courseId = pageUrl + "#course";
+  const address = {
+    "@type": "PostalAddress",
+    streetAddress: "Bizzhub, Brigade Tech Park, near ITPL Main Road, Pattandur Agrahara, Whitefield",
+    addressLocality: S.city,
+    addressRegion: "Karnataka",
+    postalCode: "560066",
+    addressCountry: "IN",
+  };
+  const org = {
+    "@type": "Organization",
+    "@id": orgId,
+    name: "LeadStrategus",
+    url: SITE,
+    logo: pageUrl + "/brand/leadstrategus-logo-stacked.png",
+    image: pageUrl + "/brand/leadstrategus-shield.png",
+    slogan: "Superpower your sales!",
+    email: S.contactEmail,
+    address,
+    sameAs: ["https://www.leadstrategus.com", "https://expotofunnel.com", S.linkedin, S.instagram, S.clutchUrl].filter(Boolean),
+  };
+  const people = (c.faculty?.people || []).map((p) => ({
+    "@type": "Person",
+    "@id": `${pageUrl}#${p.photo}`,
+    name: p.name,
+    jobTitle: p.role,
+    description: p.bio,
+    image: `${pageUrl}/img/people/${p.photo}@2x.jpg`,
+    worksFor: { "@id": orgId },
+    sameAs: [p.linkedin].filter(Boolean),
+  }));
+  const instructors = people.map((p) => ({ "@id": p["@id"] }));
+  const offers = [
+    digits(S.priceFull) && { "@type": "Offer", name: "Full 5 days", price: digits(S.priceFull), priceCurrency: "INR", url: pageUrl + "#pricing", category: "Paid", description: "Price for all 5 days, before GST" },
+    digits(S.priceDay) && { "@type": "Offer", name: "Per day", price: digits(S.priceDay), priceCurrency: "INR", url: pageUrl + "#pricing", category: "Paid", description: "Price per day, before GST" },
+  ].filter(Boolean);
+  const place = { "@type": "Place", name: `LeadStrategus, Bizzhub, Brigade Tech Park, ${S.city}`, address };
+  const dates = S.startDate ? { startDate: S.startDate, endDate: S.endDate || S.startDate } : {};
+  const days = c.days?.list || [];
+  const course = {
+    "@type": "Course",
+    "@id": courseId,
+    name: c.site.name,
+    alternateName: ["GTM Engineering Course in Bengaluru", "GTM Engineering Cohort", "GTM Engineering Training"],
+    description: c.site.description,
+    url: pageUrl,
+    image: ogImg,
+    inLanguage: "en-IN",
+    provider: { "@id": orgId },
+    offers,
+    coursePrerequisites: "No coding needed. If you're comfortable with spreadsheets, you're ready.",
+    teaches: days.map((d) => `${d.title}: ${d.text}`),
+    syllabusSections: days.map((d) => ({ "@type": "Syllabus", name: d.title, description: d.text })),
+    audience: (c.who?.cards || []).map((w) => ({ "@type": "Audience", audienceType: w.title, description: w.text })),
+    about: ["GTM engineering", "Outbound sales", "Signal-based selling", "B2B lead generation", "AI agents for sales"].map((name) => ({ "@type": "Thing", name })),
+    hasCourseInstance: [
+      { "@type": "CourseInstance", name: "5-day in-person workshop", courseMode: "Onsite", courseWorkload: "P5D", location: place, instructor: instructors, ...dates },
+      { "@type": "CourseInstance", name: "4 weeks of guided implementation (2 x 1 hr live sessions a week)", courseMode: "Online", courseWorkload: "P4W", instructor: instructors },
+    ],
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": pageUrl + "#breadcrumb",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: c.site.name, item: pageUrl },
+    ],
+  };
+  const webpage = {
+    "@type": "WebPage",
+    "@id": pageUrl + "#webpage",
+    url: pageUrl,
+    name: c.site.title,
+    description: c.site.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", url: SITE, name: "LeadStrategus" },
+    about: { "@id": courseId },
+    mainEntity: { "@id": courseId },
+    breadcrumb: { "@id": pageUrl + "#breadcrumb" },
+    primaryImageOfPage: { "@type": "ImageObject", url: ogImg, width: 1200, height: 630 },
+    publisher: { "@id": orgId },
+  };
+  const graph = [webpage, breadcrumb, org, course, ...people];
+  if (S.startDate) {
+    graph.push({
+      "@type": "EducationEvent",
+      name: `${c.site.name}: ${S.city} Cohort 1`,
+      ...dates,
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: place,
+      organizer: { "@id": orgId },
+      performer: instructors,
+      offers: offers.map((o) => ({ ...o, availability: "https://schema.org/InStock" })),
+      image: ogImg,
+      description: c.site.description,
+    });
+  }
+  graph.push({
+    "@type": "FAQPage",
+    "@id": pageUrl + "#faq",
+    mainEntity: c.faq.map((f) => ({ "@type": "Question", name: fill(f.q), acceptedAnswer: { "@type": "Answer", text: fill(f.a) } })),
+  });
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export function renderPage(c) {
   const S = c.settings;
   const seats = S.totalSeats;
@@ -104,55 +221,7 @@ export function renderPage(c) {
   const ogImg = ogUrl + c.site.ogImage;
   const metaDesc = c.site.description;
 
-  // ---------- JSON-LD ----------
-  const org = {
-    "@type": "Organization",
-    "@id": ogUrl + "#org",
-    name: "LeadStrategus",
-    url: "https://leadstrategus.com",
-    logo: ogUrl + "/brand/leadstrategus-logo-stacked.png",
-    image: ogUrl + "/brand/leadstrategus-shield.png",
-    slogan: "Superpower your sales!",
-    sameAs: ["https://leadstrategus.com", "https://leadstrategus.ai", "https://expotofunnel.com", S.linkedin, S.instagram].filter(Boolean),
-  };
-  const offers = [
-    digits(S.priceFull) && { "@type": "Offer", name: "Full 5 days", price: digits(S.priceFull), priceCurrency: "INR", url: ogUrl + "/#pricing", category: "Paid", description: "Price before GST" },
-    digits(S.priceDay) && { "@type": "Offer", name: "Per day", price: digits(S.priceDay), priceCurrency: "INR", url: ogUrl + "/#pricing", category: "Paid", description: "Price per day before GST" },
-  ].filter(Boolean);
-  const place = {
-    "@type": "Place",
-    name: `LeadStrategus GTM Engineering Workshop, ${S.city}`,
-    address: { "@type": "PostalAddress", addressLocality: S.city, addressRegion: "Karnataka", addressCountry: "IN" },
-  };
-  const dates = S.startDate ? { startDate: S.startDate, endDate: S.endDate || S.startDate } : {};
-  const course = {
-    "@type": "Course",
-    name: c.site.name,
-    description: metaDesc,
-    provider: { "@id": ogUrl + "#org" },
-    offers,
-    hasCourseInstance: [
-      { "@type": "CourseInstance", name: "5-day in-person workshop", courseMode: "Onsite", courseWorkload: "P5D", location: place, ...dates },
-      { "@type": "CourseInstance", name: "4 weeks of guided implementation (2 × 1 hr live sessions a week)", courseMode: "Online", courseWorkload: "P4W" },
-    ],
-  };
-  const graph = [org, course];
-  if (S.startDate) {
-    graph.push({
-      "@type": "EducationEvent",
-      name: `${c.site.name}: Bengaluru Cohort 1`,
-      ...dates,
-      eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      location: place,
-      organizer: { "@id": ogUrl + "#org" },
-      offers: offers.map((o) => ({ ...o, availability: "https://schema.org/InStock" })),
-      image: ogImg,
-      description: metaDesc,
-    });
-  }
-  graph.push({ "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
-  const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  const jsonLd = JSON.stringify(buildJsonLd(c)).replace(/</g, "\\u003c");
 
   const runtime = JSON.stringify({
     form: c.form,
@@ -172,7 +241,7 @@ export function renderPage(c) {
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span>${esc(c.hero.eyebrow)}</p>
-      <h1>${esc(c.hero.h1Before)}<span class="grad">${esc(c.hero.h1Gradient)}</span></h1>
+      <h1><span class="sr-only">${esc(c.site.name)} in ${esc(S.city)}: </span>${esc(c.hero.h1Before)}<span class="grad">${esc(c.hero.h1Gradient)}</span></h1>
       <p class="lead">${esc(c.hero.sub)}</p>
       <ul class="hero-promises">${c.hero.promises.map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
       <div class="cta-row">${applyBtn("Apply for Cohort 1", "btn-lg")}<a class="btn btn-ghost btn-lg" href="#apply" data-apply-type="private">Ask a question</a></div>

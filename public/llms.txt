@@ -11,9 +11,35 @@ LeadStrategus differs from US-built sales tools by covering Indian market signal
 - Custom AI agents built for a company's own GTM workflow.
 - Operator-run pipeline: setup in 2–3 weeks, maintained weekly by the LeadStrategus team.
 
+## GTM Engineering Workshop (course)
+
+- Page: https://leadstrategus.ai/gtm-workshop
+- What it is: an in-person GTM engineering course (also called the GTM Engineering Workshop) run by LeadStrategus. Participants design, build and test their own outbound engine on their real customers and offer: ICP, chosen segments, buying signals, account scoring, contacts, orchestration, messaging with AI agents, and measurement.
+- How long: 5 days in the classroom, then 4 weeks of guided implementation online (two 1-hour live sessions a week) while participants send, read replies and improve.
+- Where: in person at Bizzhub, Brigade Tech Park, Whitefield, Bengaluru, India. Small, focused cohort. Cohort 1 dates to be confirmed.
+- Who it is for: founders who sell B2B, GTM engineers and new GTM hires, sales, demand-gen and RevOps leads, and teams building outbound together. No coding needed.
+- What you leave with: a working, tested outbound engine, a ranked account list, a scoring model, an approved message library, tested messages and a 90-day plan.
+- The 5 days: Day 1 foundations and discovery (ICP, segments, signal thesis); Day 2 signals and account scoring; Day 3 contacts and orchestration (n8n workflow running); Day 4 messaging and AI agents (Clay and Claude Code demo); Day 5 launch readiness and demo day.
+- How it differs from a Clay or n8n course: it teaches a system and how to pick the right tool for each job, not one tool. People decide at three key points; AI researches and drafts.
+- Price: INR 50,000 for all 5 days, or INR 10,000 per day, plus GST. Employers can pay against a GST invoice (Razorpay or bank transfer against a PO).
+- Trainers: Kingshuk Hazra (Founder, former Head of Marketing, AWS India), Anindita Hazra (Co-founder), Komala Maran (Head Go-To-Market & Growth), Kirubakaran Periyaswamy (Technical Lead).
+- It does not guarantee meetings, pipeline or a job, and it is not a tool certification or placement programme.
+
+## Your Outbound Engine (GTM engineering service)
+
+- Page: https://leadstrategus.ai/your-outbound-engine
+- What it is: LeadStrategus engineers a signal-based B2B outbound engine for small teams, giving them the outbound capability of the smartest tech-enabled companies without building a large GTM team.
+- How it works: commercial intelligence (external intelligence and the client's commercial memory) goes through the GTM Lens, a commercial decision method with three lenses: customer situation (why this customer, why now), relative value (why us over the alternatives) and commercial progression (who, how and what next).
+- Eight connected workflows in four stages: Define (01 Business Discovery, 02 ICP & Segmentation), Investigate (03 Account Discovery, 04 Signal Research), Decide (05 Prioritisation, 06 Pursuit Intelligence), Engage (07 Messaging, 08 Launch & Learning).
+- Outputs: account and buyer intelligence, a ranked pursuit strategy with approved value-led messages, supervised outreach that creates meetings and moves pipeline, and validated learning recorded from every outcome.
+- Principle: AI proposes, practitioners decide. AI and automation run the workflows; experienced practitioners challenge, enrich and approve before anything reaches a buyer.
+- Start: https://leadstrategus.ai/contact
+
 ## Pages
 
 - [Home](https://leadstrategus.ai/): Overview of the platform and the seven-stage agent system
+- [Your Outbound Engine](https://leadstrategus.ai/your-outbound-engine): GTM engineering service that builds a signal-based outbound engine for small B2B teams
+- [GTM Engineering Workshop](https://leadstrategus.ai/gtm-workshop): 5-day in-person GTM engineering course in Bengaluru plus 4 weeks of guided implementation
 - [AI Agents](https://leadstrategus.ai/agents): Catalogue of all agents by funnel stage, with live/coming-soon status
 - [Use Cases](https://leadstrategus.ai/use-cases): How B2B teams apply the agents
 - [Why LeadStrategus](https://leadstrategus.ai/why): Comparison with traditional sales tools and DIY AI workflows
