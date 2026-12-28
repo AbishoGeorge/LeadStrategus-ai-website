@@ -145,6 +145,7 @@ export default function OutboundEngine() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-[0.16em] text-brand-red-500 uppercase">B2B / GTM Engineering</p>
             <h1 className="mt-3 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+              <span className="sr-only">Your outbound engine: GTM engineering for small B2B teams. </span>
               Small teams.
               <br />
               <span className="text-brand-red-500">Serious outbound.</span>

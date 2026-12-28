@@ -112,5 +112,22 @@ fs.writeFileSync(
   JSON.stringify({ h2, sub, trust, email, roles, success, questionSuccess, city: content.settings.city }, null, 2) + '\n'
 );
 
+// Title, description, share image and structured data for the /gtm-workshop route (read by src/lib/seo.ts).
+const { buildJsonLd } = await import(pathToFileURL(path.join(src, 'src', 'render.mjs')).href);
+fs.writeFileSync(
+  path.join(path.dirname(htmlOut), 'seo.json'),
+  JSON.stringify(
+    {
+      title: content.site.title,
+      description: content.site.description,
+      image: content.site.url + content.site.ogImage,
+      imageAlt: `LeadStrategus ${content.site.name}, ${content.settings.city}`,
+      jsonLd: buildJsonLd(content),
+    },
+    null,
+    2
+  ) + '\n'
+);
+
 fs.rmSync(built, { recursive: true, force: true });
 console.log('✔ GTM Workshop page built into src/pages/gtm-workshop/ and public/gtm-workshop/');

@@ -1,0 +1,358 @@
+{
+  "title": "GTM Engineering Course & Workshop in Bengaluru | LeadStrategus",
+  "description": "5-day in-person GTM engineering course in Bengaluru, then 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.",
+  "image": "https://leadstrategus.ai/gtm-workshop/img/og-image.png",
+  "imageAlt": "LeadStrategus GTM Engineering Workshop, Bengaluru",
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://leadstrategus.ai/gtm-workshop#webpage",
+        "url": "https://leadstrategus.ai/gtm-workshop",
+        "name": "GTM Engineering Course & Workshop in Bengaluru | LeadStrategus",
+        "description": "5-day in-person GTM engineering course in Bengaluru, then 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.",
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://leadstrategus.ai/#website",
+          "url": "https://leadstrategus.ai",
+          "name": "LeadStrategus"
+        },
+        "about": {
+          "@id": "https://leadstrategus.ai/gtm-workshop#course"
+        },
+        "mainEntity": {
+          "@id": "https://leadstrategus.ai/gtm-workshop#course"
+        },
+        "breadcrumb": {
+          "@id": "https://leadstrategus.ai/gtm-workshop#breadcrumb"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://leadstrategus.ai/gtm-workshop/img/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "publisher": {
+          "@id": "https://leadstrategus.ai/#org"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://leadstrategus.ai/gtm-workshop#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://leadstrategus.ai/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GTM Engineering Workshop",
+            "item": "https://leadstrategus.ai/gtm-workshop"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://leadstrategus.ai/#org",
+        "name": "LeadStrategus",
+        "url": "https://leadstrategus.ai",
+        "logo": "https://leadstrategus.ai/gtm-workshop/brand/leadstrategus-logo-stacked.png",
+        "image": "https://leadstrategus.ai/gtm-workshop/brand/leadstrategus-shield.png",
+        "slogan": "Superpower your sales!",
+        "email": "mail@leadstrategus.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Bizzhub, Brigade Tech Park, near ITPL Main Road, Pattandur Agrahara, Whitefield",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560066",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.leadstrategus.com",
+          "https://expotofunnel.com",
+          "https://www.linkedin.com/company/leadstrategus/",
+          "https://www.instagram.com/leadstrategus/",
+          "https://clutch.co/profile/leadstrategus"
+        ]
+      },
+      {
+        "@type": "Course",
+        "@id": "https://leadstrategus.ai/gtm-workshop#course",
+        "name": "GTM Engineering Workshop",
+        "alternateName": [
+          "GTM Engineering Course in Bengaluru",
+          "GTM Engineering Cohort",
+          "GTM Engineering Training"
+        ],
+        "description": "5-day in-person GTM engineering course in Bengaluru, then 4 weeks of guided implementation. Design, build and test your own outbound engine: ICP, signals, scoring, messaging and measurement.",
+        "url": "https://leadstrategus.ai/gtm-workshop",
+        "image": "https://leadstrategus.ai/gtm-workshop/img/og-image.png",
+        "inLanguage": "en-IN",
+        "provider": {
+          "@id": "https://leadstrategus.ai/#org"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Full 5 days",
+            "price": "50000",
+            "priceCurrency": "INR",
+            "url": "https://leadstrategus.ai/gtm-workshop#pricing",
+            "category": "Paid",
+            "description": "Price for all 5 days, before GST"
+          },
+          {
+            "@type": "Offer",
+            "name": "Per day",
+            "price": "10000",
+            "priceCurrency": "INR",
+            "url": "https://leadstrategus.ai/gtm-workshop#pricing",
+            "category": "Paid",
+            "description": "Price per day, before GST"
+          }
+        ],
+        "coursePrerequisites": "No coding needed. If you're comfortable with spreadsheets, you're ready.",
+        "teaches": [
+          "Foundations and discovery: Brief, ICP, chosen segments, signal thesis, success metrics",
+          "Signals and account scoring: Your scoring model and a ranked account list",
+          "Contacts and orchestration: Contact database, tiers, campaign plan, n8n workflow running",
+          "Messaging and AI agents: Approved message library; Clay and Claude Code demo",
+          "Launch readiness and demo day: Deliverability, QA, dashboard, live demo to the cohort"
+        ],
+        "syllabusSections": [
+          {
+            "@type": "Syllabus",
+            "name": "Foundations and discovery",
+            "description": "Brief, ICP, chosen segments, signal thesis, success metrics"
+          },
+          {
+            "@type": "Syllabus",
+            "name": "Signals and account scoring",
+            "description": "Your scoring model and a ranked account list"
+          },
+          {
+            "@type": "Syllabus",
+            "name": "Contacts and orchestration",
+            "description": "Contact database, tiers, campaign plan, n8n workflow running"
+          },
+          {
+            "@type": "Syllabus",
+            "name": "Messaging and AI agents",
+            "description": "Approved message library; Clay and Claude Code demo"
+          },
+          {
+            "@type": "Syllabus",
+            "name": "Launch readiness and demo day",
+            "description": "Deliverability, QA, dashboard, live demo to the cohort"
+          }
+        ],
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "Founders who sell B2B",
+            "description": "Need a repeatable way to create first meetings."
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "GTM engineers and hires",
+            "description": "Know the tools. Want the thinking behind them."
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "Sales, demand-gen and RevOps leads",
+            "description": "Building or fixing outbound."
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "Teams",
+            "description": "Best results when a team builds it together."
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "GTM engineering"
+          },
+          {
+            "@type": "Thing",
+            "name": "Outbound sales"
+          },
+          {
+            "@type": "Thing",
+            "name": "Signal-based selling"
+          },
+          {
+            "@type": "Thing",
+            "name": "B2B lead generation"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI agents for sales"
+          }
+        ],
+        "hasCourseInstance": [
+          {
+            "@type": "CourseInstance",
+            "name": "5-day in-person workshop",
+            "courseMode": "Onsite",
+            "courseWorkload": "P5D",
+            "location": {
+              "@type": "Place",
+              "name": "LeadStrategus, Bizzhub, Brigade Tech Park, Bengaluru",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Bizzhub, Brigade Tech Park, near ITPL Main Road, Pattandur Agrahara, Whitefield",
+                "addressLocality": "Bengaluru",
+                "addressRegion": "Karnataka",
+                "postalCode": "560066",
+                "addressCountry": "IN"
+              }
+            },
+            "instructor": [
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#kingshuk-hazra"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#anindita-hazra"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#komala-maran"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#kirubakaran-periyaswamy"
+              }
+            ]
+          },
+          {
+            "@type": "CourseInstance",
+            "name": "4 weeks of guided implementation (2 x 1 hr live sessions a week)",
+            "courseMode": "Online",
+            "courseWorkload": "P4W",
+            "instructor": [
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#kingshuk-hazra"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#anindita-hazra"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#komala-maran"
+              },
+              {
+                "@id": "https://leadstrategus.ai/gtm-workshop#kirubakaran-periyaswamy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://leadstrategus.ai/gtm-workshop#kingshuk-hazra",
+        "name": "Kingshuk Hazra",
+        "jobTitle": "Founder",
+        "description": "Former Head of Marketing, AWS India. 20 years at SAP, Oracle, IBM, Gartner and Pluralsight.",
+        "image": "https://leadstrategus.ai/gtm-workshop/img/people/kingshuk-hazra@2x.jpg",
+        "worksFor": {
+          "@id": "https://leadstrategus.ai/#org"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/kingshuk/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://leadstrategus.ai/gtm-workshop#anindita-hazra",
+        "name": "Anindita Hazra",
+        "jobTitle": "Co-founder",
+        "description": "Leads client delivery in demand generation and sales enablement.",
+        "image": "https://leadstrategus.ai/gtm-workshop/img/people/anindita-hazra@2x.jpg",
+        "worksFor": {
+          "@id": "https://leadstrategus.ai/#org"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/aninditahazra/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://leadstrategus.ai/gtm-workshop#komala-maran",
+        "name": "Komala Maran",
+        "jobTitle": "Head Go-To-Market & Growth",
+        "description": "Leads Go-To-Market and Market Intelligence. Built our research practice. Engineer from IIIT Allahabad.",
+        "image": "https://leadstrategus.ai/gtm-workshop/img/people/komala-maran@2x.jpg",
+        "worksFor": {
+          "@id": "https://leadstrategus.ai/#org"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/komalamaran/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://leadstrategus.ai/gtm-workshop#kirubakaran-periyaswamy",
+        "name": "Kirubakaran Periyaswamy",
+        "jobTitle": "Technical Lead",
+        "description": "Builds the AI agents behind our platform, from data pipelines to message writing.",
+        "image": "https://leadstrategus.ai/gtm-workshop/img/people/kirubakaran-periyaswamy@2x.jpg",
+        "worksFor": {
+          "@id": "https://leadstrategus.ai/#org"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/kirubakaranperiyasamy/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leadstrategus.ai/gtm-workshop#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is this different from a Clay or n8n course?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Those teach one tool. We teach you to design a system and pick the right tool for each job."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. We use no-code and low-code tools. If you're comfortable with spreadsheets, you're ready."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my engine be ready to use after 5 days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You'll leave with a working, tested engine. In the 4 weeks after, you run real sends and improve it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you guarantee meetings or a job?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Results depend on your offer, market and execution. We teach you to build and run the system."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can my employer pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We give a GST invoice and accept Razorpay or bank transfer against a PO."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

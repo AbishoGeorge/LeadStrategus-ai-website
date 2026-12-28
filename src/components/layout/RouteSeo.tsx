@@ -4,8 +4,9 @@ import { DEFAULT_IMAGE, canonicalUrl, getSeo } from '../../lib/seo';
 
 export default function RouteSeo() {
   const { pathname } = useLocation();
-  const { title, description } = getSeo(pathname);
+  const { title, description, image, imageAlt, jsonLd } = getSeo(pathname);
   const url = canonicalUrl(pathname);
+  const shareImage = image ?? DEFAULT_IMAGE;
 
   return (
     <Helmet>
@@ -17,11 +18,16 @@ export default function RouteSeo() {
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={DEFAULT_IMAGE} />
-      <meta name="twitter:card" content="summary" />
+      <meta property="og:image" content={shareImage} />
+      {image && <meta property="og:image:width" content="1200" />}
+      {image && <meta property="og:image:height" content="630" />}
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={DEFAULT_IMAGE} />
+      <meta name="twitter:image" content={shareImage} />
+      {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>}
     </Helmet>
   );
 }
